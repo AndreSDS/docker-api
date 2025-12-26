@@ -1,0 +1,25 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: node_api
+    working_dir: /app
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@database:5432/postgres
+    depends_on:
+      - database
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app
+    networks:
+      - backend-net
+
+volumes:
+  pgdata:
+
+networks:
+  backend-net:
+    driver: bridge

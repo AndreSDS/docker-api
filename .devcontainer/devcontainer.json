@@ -1,0 +1,28 @@
+{
+    "name": "Backend Dev Container",
+    "dockerComposeFile": [
+        "../docker-compose.api.yml",
+        "../docker-compose.db.yml"
+    ],
+    "service": "api",
+    "workspaceFolder": "/app",
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "installZsh": true,
+            "configureZshAsDefaultShell": true,
+            "installOhMyZsh": true,
+            "upgradePackages": true
+        }
+    },
+    "postCreateCommand": "npm install -g pnpm && pnpm install",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "dbaeumer.vscode-eslint",
+                "esbenp.prettier-vscode",
+                "ms-vscode.vscode-typescript-next"
+            ]
+        }
+    },
+    "shutdownAction": "none"
+}
